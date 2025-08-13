@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hope Paws — Animal Charity</title>
+  <meta name="description" content="Hope Paws — protecting animals through rescue, rehabilitation and community programs. Donate, volunteer or learn more." />
+  <style>
+    :root{
+      --accent:#2b8a7e; --accent-2:#ffb86b; --bg:#f7faf9; --muted:#6b7280; --card:#ffffff;
+      --radius:14px; --max-width:1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#0f172a;line-height:1.45}
+    .wrap{max-width:var(--max-width);margin:28px auto;padding:0 18px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;background:var(--accent);display:grid;place-items:center;border-radius:12px;color:#fff;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a.cta{background:var(--accent);color:#fff}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:22px}
+    .hero .card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(11,15,28,0.06)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:10px}
+
+    .stats{display:flex;gap:12px;margin-top:16px}
+    .stat{background:linear-gradient(180deg,#fff,#fbfdfe);padding:12px;border-radius:10px;text-align:center;flex:1}
+    .stat b{display:block;font-size:18px}
+
+    /* programs */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .program{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(11,15,28,0.05)}
+    .program h3{margin:8px 0 6px}
+    .program p{color:var(--muted);margin:0}
+
+    /* donate */
+    .donate{display:flex;gap:14px;align-items:center;margin-top:18px}
+    .donate .big{flex:1;padding:18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#1fbf9a3b);box-shadow:0 6px 22px rgba(43,138,126,0.12)}
+    .donate button{background:var(--accent-2);border:none;padding:12px 18px;border-radius:10px;font-weight:600}
+
+    footer{margin:34px 0 80px;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      .menu-toggle{display:inline-flex}
+    }
+
+    /* small utilities */
+    .pill{display:inline-block;padding:6px 10px;background:#eef6f4;border-radius:999px;color:var(--accent);font-weight:700}
+    .muted{color:var(--muted)}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:28px}
+    .modal.show{display:flex}
+    .modal .inner{width:540px;max-width:95%;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 30px 80px rgba(6,9,22,0.2)}
+    .close{background:#f3f4f6;border:none;padding:8px;border-radius:8px}
+    .form-row{display:flex;gap:8px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef0}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>HP</div>
+        <div>
+          <div style="font-weight:700">Hope Paws</div>
+          <div class="muted" style="font-size:13px">Rescue • Rehabilitate • Rehome</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a href="#mission">Mission</a>
+        <a href="#programs">Programs</a>
+        <a href="#volunteer">Volunteer</a>
+        <a class="cta" href="#donate">Donate</a>
+      </nav>
+
+      <button class="menu-toggle" style="display:none;border:0;background:transparent">☰</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1>We give every animal a second chance.</h1>
+          <p class="lead">Hope Paws is a non-profit dedicated to rescuing abandoned and injured animals, providing medical care, rehabilitation, and finding loving forever homes.</p>
+
+          <div class="stats" aria-hidden>
+            <div class="stat"><b>3,240+</b><small class="muted">Animals helped</small></div>
+            <div class="stat"><b>720</b><small class="muted">Adoptions</small></div>
+            <div class="stat"><b>12</b><small class="muted">Active projects</small></div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:10px">
+            <button onclick="openDonate()" style="background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:10px">Donate Now</button>
+            <button onclick="scrollToSection('volunteer')" style="background:transparent;border:1px solid #e6eef0;padding:10px 14px;border-radius:10px">Become a Volunteer</button>
+          </div>
+
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:12px">
+          <div class="card" style="display:grid;grid-template-rows:auto 1fr;gap:10px">
+            <img alt="Rescued dog" src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" style="width:100%;height:200px;object-fit:cover;border-radius:10px"/>
+            <div>
+              <h3 style="margin:0">Latest Rescue: "Milo"</h3>
+              <p class="muted" style="margin-top:6px">Milo was found wounded near the highway — treated, vaccinated and ready for foster care.</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px;text-align:center">
+            <div class="pill">Get involved</div>
+            <p class="muted" style="margin:8px 0">Join community drives, foster, or sponsor an animal's care.</p>
+            <button onclick="openDonate()" style="margin-top:6px;background:var(--accent);color:#fff;border:0;padding:10px 12px;border-radius:10px">Sponsor Care</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="mission" style="margin-top:28px">
+        <div class="card">
+          <h2>Our Mission</h2>
+          <p class="muted">Hope Paws believes every animal deserves compassion. We focus on rapid-response rescue, affordable veterinary treatment, behavioral rehabilitation, and community education to prevent cruelty and abandonment.</p>
+
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>24/7 emergency rescue hotline</li>
+            <li>Low-cost spay/neuter & vaccination camps</li>
+            <li>Adoption & foster programs</li>
+            <li>Community education and school outreach</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="programs" style="margin-top:18px">
+        <h2>Programs</h2>
+        <div class="grid">
+          <article class="program">
+            <h3>Rescue & Emergency Care</h3>
+            <p>Rapid-response teams for injured and stranded animals — includes first aid, transport, and emergency treatment.</p>
+          </article>
+
+          <article class="program">
+            <h3>Rehabilitation</h3>
+            <p>Behavioral training, physical therapy and long-term care to prepare animals for adoption.</p>
+          </article>
+
+          <article class="program">
+            <h3>Adoption & Fostering</h3>
+            <p>Matchmaking, home checks, adoption counseling and a foster network to care for animals during recovery.</p>
+          </article>
+
+          <article class="program">
+            <h3>Community Outreach</h3>
+            <p>Workshops, school programs, and awareness campaigns that promote ethical animal care and spay/neuter.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="volunteer" style="margin-top:18px">
+        <h2>Volunteer</h2>
+        <div class="card">
+          <p class="muted">Our volunteers help with rescue drives, animal care, transport, admin and event support. No prior experience is required — just compassion and reliability.</p>
+          <ol style="margin-top:12px;color:var(--muted)">
+            <li>Sign up using the form.</li>
+            <li>Attend a short orientation session.</li>
+            <li>Join shifts — medical support, transport, events or admin.</li>
+          </ol>
+          <div style="margin-top:12px">
+            <button onclick="scrollToSection('contact')" style="padding:10px 12px;border-radius:10px;border:0;background:var(--accent);color:#fff">Sign Up to Volunteer</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="donate" style="margin-top:18px">
+        <h2>Ways to Donate</h2>
+        <div class="donate">
+          <div class="big">
+            <h3 style="margin:0">One-time or Monthly Support</h3>
+            <p class="muted" style="margin-top:8px">Your donation pays for medical care, food, shelter and transport. Choose a one-time gift or become a monthly supporter to provide reliable help.</p>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button onclick="openDonate('one')">One-time</button>
+              <button onclick="openDonate('monthly')">Monthly</button>
+              <button onclick="openDonate('sponsor')">Sponsor an Animal</button>
+            </div>
+          </div>
+
+          <div style="width:300px;background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(11,15,28,0.05)">
+            <h4 style="margin:0">Other ways</h4>
+            <p class="muted" style="margin-top:8px">Bank Transfer:<br/><b>Hope Paws Foundation</b><br/>A/C: 1234567890, IFSC: HPBK000012</p>
+            <p class="muted">UPI: hopepaws@upi</p>
+            <small class="muted">For donations above ₹10,000 please contact our office for a formal receipt.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:18px">
+        <h2>Contact & Sign-up</h2>
+        <div class="card">
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <div class="form-row" style="margin-bottom:8px">
+              <div style="flex:1">
+                <label for="name">Name</label>
+                <input id="name" required placeholder="Your full name" />
+              </div>
+              <div style="flex:1">
+                <label for="email">Email</label>
+                <input id="email" type="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div style="margin-bottom:8px">
+              <label for="interest">I'm interested in</label>
+              <select id="interest">
+                <option>Volunteering</option>
+                <option>Fostering</option>
+                <option>Donating</option>
+                <option>General inquiry</option>
+              </select>
+            </div>
+            <div style="margin-bottom:8px">
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" placeholder="Tell us a little about yourself"></textarea>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="submit" style="background:var(--accent);color:#fff;border:0;padding:10px 12px;border-radius:10px">Send message</button>
+              <button type="reset" style="padding:10px 12px;border-radius:10px">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>Hope Paws</strong><div class="muted">Reg. Charity No: HP-2023-04</div>
+        </div>
+        <div class="muted">Email: hello@hopepaws.org | Phone: +91 98765 43210</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Donate modal -->
+  <div class="modal" id="donateModal" aria-hidden="true">
+    <div class="inner" role="dialog" aria-modal="true" aria-labelledby="donatetitle">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="donatetitle">Make a donation</h3>
+        <button class="close" onclick="closeDonate()">✕</button>
+      </div>
+
+      <form id="donateForm" onsubmit="handleDonate(event)" style="margin-top:12px">
+        <label for="type">Donation Type</label>
+        <select id="type"><option>One-time</option><option>Monthly</option><option>Sponsor</option></select>
+
+        <div style="margin-top:8px" class="form-row">
+          <div style="flex:1">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" type="number" min="1" required placeholder="500" />
+          </div>
+          <div style="flex:1">
+            <label for="method">Payment Method</label>
+            <select id="method"><option>PayPal / Card</option><option>Bank Transfer</option><option>UPI</option></select>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="close" onclick="closeDonate()">Cancel</button>
+          <button type="submit" style="background:var(--accent-2);border:0;padding:10px 12px;border-radius:10px">Donate</button>
+        </div>
+      </form>
+
+      <small class="muted">This demo does not process payments. Integrate PayPal / Stripe / Razorpay for live donations.</small>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    function scrollToSection(id){
+      const el=document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // donate modal
+    const modal=document.getElementById('donateModal');
+    function openDonate(type){
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+      if(type){document.getElementById('type').value = (type==='monthly')? 'Monthly' : (type==='sponsor')? 'Sponsor' : 'One-time';}
+      document.getElementById('amount').focus();
+    }
+    function closeDonate(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');}
+
+    function handleDonate(e){
+      e.preventDefault();
+      const amount = Number(document.getElementById('amount').value);
+      const type = document.getElementById('type').value;
+      const method = document.getElementById('method').value;
+      if(!amount || amount<=0){alert('Please enter a valid amount');return}
+      // placeholder behaviour: show a confirmation
+      alert('Thank you!\nYou pledged ₹'+amount+' as a '+type+' donation via '+method+'.\n(Integrate a payment gateway to process payments.)');
+      closeDonate();
+      document.getElementById('donateForm').reset();
+    }
+
+    // contact form
+    function submitForm(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      if(!name||!email){alert('Please fill name and email');return}
+      alert('Thanks, '+name+"! We'll get back to you at "+email+" soon.");
+      document.getElementById('contactForm').reset();
+    }
+
+    // simple accessibility: close modal with Escape
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeDonate()});
+  </script>
+</body>
+</html>
